@@ -19,16 +19,9 @@ Introduction to Hyperledger Sawtooth
  
 Designed for versatility and scalability, Hyperledger Sawtooth is a modular blockchain suite. Hyperledger Sawtooth supports both permissioned and permissionless deployments. It includes a novel consensus algorithm, Proof of Elapsed Time (PoET). PoET targets large distributed validator populations with minimal resource consumption. Transaction business logic is decoupled from the consensus layer into Transaction Families that allow for restricted or unfettered semantics.
 De Hyperledger
-
-<iframe src="https://drive.google.com/file/d/1mgeqwsswhEbNVUqdL1zaQPeyNuVI_kpj/preview" width="640" height="480"></iframe>
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/a.png)
 Compra de componentes
-
-
-
-
-
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/b.png)
 Investigacion  https://www.hyperledger.org/use/sawtooth
 
 Hyperledger Sawtooth supports a variety of consensus algorithms, including Practical Byzantine Fault Tolerance (PBFT) and Proof of Elapsed Time (PoET)
@@ -38,7 +31,7 @@ https://github.com/hyperledger/sawtooth-core
 
 Demo
 https://demo.bitwise.io/fish/
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/c.png)
 21 sept
 Empezamos a hacer:
 
@@ -87,10 +80,9 @@ https://www.youtube.com/watch?v=BfUtpScdQ9Y
 https://www.youtube.com/watch?v=6hpIjx8d15s
 
 Rfid circuito preliminar
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/d.png)
 Nodemcu circuito preliminar
-
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/e.png)
 Esquemático preliminar hecho
 
 Hice estructura informe
@@ -101,74 +93,45 @@ https://www.coursera.org/learn/cryptocurrency/home/week/1
 
 SLACK GRUPO
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 24 sept
 Blockchain
-
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/f.png)
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/g.png)
 Rfid lib
 https://github.com/miguelbalboa/rfid
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/h.png)
 Arduino ide
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/i.png)
 COM3 aca
 
 Se logró hacer un test del rfid
 Tarjeta 02
 Tag 37
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/j.png)
 Nodemcu
 
 Consulta
 https://recursospython.com/guias-y-manuales/aplicacion-blockchain-desde-cero/
 
 26 sept
-
-
-
-
-
-
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/k.png)
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/l.png)
 https://store.arduino.cc/usa/arduino-uno-rev3
 https://www.arduino.cc/en/Guide/ArduinoUno
 https://create.arduino.cc/projecthub/products/arduino-uno-genuino-uno
 
 https://create.arduino.cc/projecthub/electropeak/getting-started-w-nodemcu-esp8266-on-arduino-ide-28184f
 
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/m.png)
 
 Correccion circuito
 
-
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/n.png)
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/o.png)
 ESP8266 AT COMMANDS
 https://www.espressif.com/sites/default/files/documentation/4a-esp8266_at_instruction_set_en.pdf
 
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/p.png)
 https://www.instructables.com/id/Get-Started-with-ESP8266-Using-AT-Commands-NodeMCU/
 
 Lib
@@ -179,7 +142,7 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 
 instalar
 
-
+![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/q.png)
 Error avr
 https://arduino.stackexchange.com/questions/17/avrdude-stk500-getsync-not-in-sync-resp-0x00-aka-some-dude-named-avr-won
 
