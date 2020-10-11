@@ -160,3 +160,6 @@ Investigacion coursera btc course
 
 5 oct
 https://recursospython.com/guias-y-manuales/aplicacion-blockchain-desde-cero/
+11 oct
+Migre toda la bitacora a github
+Clone y inicie el repositorio en github
