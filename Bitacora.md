@@ -20,13 +20,7 @@ Introduction to Hyperledger Sawtooth
 Designed for versatility and scalability, Hyperledger Sawtooth is a modular blockchain suite. Hyperledger Sawtooth supports both permissioned and permissionless deployments. It includes a novel consensus algorithm, Proof of Elapsed Time (PoET). PoET targets large distributed validator populations with minimal resource consumption. Transaction business logic is decoupled from the consensus layer into Transaction Families that allow for restricted or unfettered semantics.
 De Hyperledger
 
-
-![](https://drive.google.com/file/d/1mgeqwsswhEbNVUqdL1zaQPeyNuVI_kpj/view?usp=sharing)
-
-
-
-
-
+<iframe src="https://drive.google.com/file/d/1mgeqwsswhEbNVUqdL1zaQPeyNuVI_kpj/preview" width="640" height="480"></iframe>
 
 Compra de componentes
 
