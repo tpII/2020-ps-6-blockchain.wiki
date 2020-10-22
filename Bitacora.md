@@ -114,6 +114,7 @@ Se logró hacer un test del rfid
 Tarjeta 02
 Tag 37
 
+```
 #include "SPI.h"
 #include "MFRC522.h"
 MFRC522 rfid(SS_PIN, RST_PIN);
@@ -160,7 +161,8 @@ void loop()
   rfid.PCD_StopCrypto1();
   //////////////////
   ///////// RFID END
-}``
+}
+```
 
 Consulta
 https://recursospython.com/guias-y-manuales/aplicacion-blockchain-desde-cero/
@@ -231,7 +233,7 @@ Driver
 https://www.arduined.eu/tag/ch340g/
 CH341SER>SETUP
 Conectar usbmini al esp8266 solo con la compu
-`
+```
 //TEST 1 LED
 void setup()
 {
@@ -245,10 +247,10 @@ void loop()
   digitalWrite(LED_BUILTIN, LOW);
   delay(1000);
 }
-`
+```
 
 
-`
+```
 //TEST 2 LED port
 char data;
 String SerialData="";
@@ -279,12 +281,12 @@ void loop()
   }
   SerialData="";
 }
-`
+```
 
 
 
 
-`
+```
 //WIFI y communicacion gpio con arduino
 #include <ESP8266WiFi.h>
 #include <Wire.h>
@@ -355,7 +357,7 @@ void loop()
 {
  
 }
-`
+```
 
 
 
