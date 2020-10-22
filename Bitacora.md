@@ -1,15 +1,13 @@
-2020
-17 Sept 
- Inicio de la bitacora
+## 2020 17 Sept 
+Inicio de la bitacora
 https://docs.google.com/document/d/1lJkj8ufi6iDinhzajliA9xOAZTqHGkWc2iKETZ_7Gew/edit?usp=sharing
 
 Usamos discord para communicar
 
 ELEGIMOS PROYECTO INVESTIGACIÓN BLOCKCHAIN
- Profe Gaston Maron
+Profesor: Gaston Maron
 
-
- viejo video
+Viejo video
 Supply Chain Provenance with Sawtooth
  
 Sawtooth Lake is a modular platform for building, deploying, and running distributed ledgers. Distributed ledgers provide a digital record (such as asset ownership) that is maintained without a central authority or implementation. For more information, visit 01.org/Sawtooth
@@ -19,20 +17,30 @@ Introduction to Hyperledger Sawtooth
  
 Designed for versatility and scalability, Hyperledger Sawtooth is a modular blockchain suite. Hyperledger Sawtooth supports both permissioned and permissionless deployments. It includes a novel consensus algorithm, Proof of Elapsed Time (PoET). PoET targets large distributed validator populations with minimal resource consumption. Transaction business logic is decoupled from the consensus layer into Transaction Families that allow for restricted or unfettered semantics.
 De Hyperledger
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/a.png)
-Compra de componentes
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/b.png)
-Investigacion  https://www.hyperledger.org/use/sawtooth
 
+
+
+
+
+
+
+
+
+Compra de componentes
+
+
+
+
+
+
+Investigacion sawtooth:  https://www.hyperledger.org/use/sawtooth
 Hyperledger Sawtooth supports a variety of consensus algorithms, including Practical Byzantine Fault Tolerance (PBFT) and Proof of Elapsed Time (PoET)
 
-Github
-https://github.com/hyperledger/sawtooth-core
+Github: https://github.com/hyperledger/sawtooth-core
 
-Demo
-https://demo.bitwise.io/fish/
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/c.png)
-21 sept
+Demo: https://demo.bitwise.io/fish/
+
+## 21 sept
 Empezamos a hacer:
 
 Informe
@@ -67,7 +75,7 @@ https://sirboatengonline.com/2019/12/arduino-sensor-libraries-for-proteus-simula
 
 
 
-22 sept
+## 22 sept
 Finalmente usamos fritzing
 https://www.filehorse.com/download-fritzing-64/
 https://github.com/miguelbalboa/rfid/tree/master/doc/fritzing
@@ -80,69 +88,109 @@ https://www.youtube.com/watch?v=BfUtpScdQ9Y
 https://www.youtube.com/watch?v=6hpIjx8d15s
 
 Rfid circuito preliminar
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/d.png)
+
 Nodemcu circuito preliminar
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/e.png)
+
+
 Esquemático preliminar hecho
-
 Hice estructura informe
-
 Draw io para esquema del proyecto
 Curso sobre blockchain (week 1)
 https://www.coursera.org/learn/cryptocurrency/home/week/1
 
-SLACK GRUPO
-
+GRUPO SLACK 
 24 sept
 Blockchain
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/f.png)
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/g.png)
+
+
 Rfid lib
 https://github.com/miguelbalboa/rfid
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/h.png)
+
 Arduino ide
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/i.png)
+
 COM3 aca
 
 Se logró hacer un test del rfid
 Tarjeta 02
 Tag 37
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/j.png)
-Nodemcu
+
+#include "SPI.h"
+#include "MFRC522.h"
+MFRC522 rfid(SS_PIN, RST_PIN);
+MFRC522::MIFARE_Key key;
+void setup()
+{
+  Serial.begin(9600); //for status and debug
+  //SPI.begin();
+  delay(2000);//delay before kicking things off
+  rfid.PCD_Init();
+}
+void loop() 
+{
+  //////////////////
+  ///////// RFID START
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial())
+    return;
+
+  // Serial.print(F("PICC type: "));
+  MFRC522::PICC_Type piccType = rfid.PICC_GetType(rfid.uid.sak);
+  // Serial.println(rfid.PICC_GetTypeName(piccType));
+
+  // Check is the PICC of Classic MIFARE type
+  if (piccType != MFRC522::PICC_TYPE_MIFARE_MINI &&
+    piccType != MFRC522::PICC_TYPE_MIFARE_1K &&
+    piccType != MFRC522::PICC_TYPE_MIFARE_4K) {
+    Serial.println(F("Your tag is not of type MIFARE Classic."));
+    return;
+  }
+
+  String strID = "";
+  for (byte i = 0; i < 4; i++) {
+    strID +=
+    (rfid.uid.uidByte[i] < 0x10 ? "0" : "") +
+    String(rfid.uid.uidByte[i], HEX) +
+    (i!=3 ? ":" : "");
+  }
+  strID.toUpperCase();
+
+  Serial.print("Tap card key: ");
+  Serial.println(strID);
+
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+  //////////////////
+  ///////// RFID END
+}``
 
 Consulta
 https://recursospython.com/guias-y-manuales/aplicacion-blockchain-desde-cero/
 
-26 sept
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/k.png)
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/l.png)
+## 26 sept
+
+
+
+
+
+
+
 https://store.arduino.cc/usa/arduino-uno-rev3
 https://www.arduino.cc/en/Guide/ArduinoUno
 https://create.arduino.cc/projecthub/products/arduino-uno-genuino-uno
 
 https://create.arduino.cc/projecthub/electropeak/getting-started-w-nodemcu-esp8266-on-arduino-ide-28184f
 
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/m.png)
+
 
 Correccion circuito
 
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/n.png)
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/o.png)
+
+
 ESP8266 AT COMMANDS
 https://www.espressif.com/sites/default/files/documentation/4a-esp8266_at_instruction_set_en.pdf
 
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/p.png)
+
 https://www.instructables.com/id/Get-Started-with-ESP8266-Using-AT-Commands-NodeMCU/
 
-Lib
-https://github.com/esp8266/Arduino
-https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WiFi/src
-Poner en preferences, additional board manager
-http://arduino.esp8266.com/stable/package_esp8266com_index.json
-
-instalar
-
-![](https://raw.githubusercontent.com/tpII/2020-ps-6-blockchain/master/E.Imagenes/q.png)
 Error avr
 https://arduino.stackexchange.com/questions/17/avrdude-stk500-getsync-not-in-sync-resp-0x00-aka-some-dude-named-avr-won
 
@@ -152,14 +200,175 @@ https://forum.arduino.cc/index.php?topic=481405.0
 Blockchain que es
 https://www.welivesecurity.com/la-es/2018/09/04/blockchain-que-es-como-funciona-y-como-se-esta-usando-en-el-mercado/
 
-27 sept
+## 27 sept
 Informe y slide terminados
-28 sept
+## 28 sept
 Entrega
 Investigacion coursera btc course
-
-5 oct
+## 5 oct
 https://recursospython.com/guias-y-manuales/aplicacion-blockchain-desde-cero/
-11 oct
-Migre toda la bitacora a github
-Clone y inicie el repositorio en github
+## 19 oct
+Sitio hecho 
+Github repo hecho
+## 20 oct
+Prueba del nodemcu
+Nodemcu tuto
+https://www.youtube.com/watch?v=p06NNRq5NTU
+
+https://www.youtube.com/watch?v=SiU-QZwik8w
+
+Lib
+https://github.com/esp8266/Arduino
+https://github.com/esp8266/Arduino/tree/master/libraries/ESP8266WiFi/src
+Poner en preferences, additional board manager
+http://arduino.esp8266.com/stable/package_esp8266com_index.json
+
+instalar
+
+
+
+Driver
+https://www.arduined.eu/tag/ch340g/
+CH341SER>SETUP
+Conectar usbmini al esp8266 solo con la compu
+`
+//TEST 1 LED
+void setup()
+{
+  pinMode(LED_BUILTIN,OUTPUT);
+}
+
+void loop()
+{
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(1000);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(1000);
+}
+`
+
+
+`
+//TEST 2 LED port
+char data;
+String SerialData="";
+
+void setup() 
+{
+  Serial.begin(9600);
+  pinMode(LED_BUILTIN,OUTPUT);     // corresponds to the internal LED
+}
+
+void loop() 
+{
+  // read the string from the serial monitor (the console)
+  while(Serial.available()) {
+    delay(15);
+    data=Serial.read();
+    SerialData+=data;
+  }
+
+  // turn LED on or off (and send message back to console)
+  if(SerialData=="on") {
+    digitalWrite(LED_BUILTIN,LOW);
+    Serial.println("LED ON");
+  }
+  if(SerialData=="off") {
+    Serial.println("LED OFF");
+    digitalWrite(LED_BUILTIN,HIGH);
+  }
+  SerialData="";
+}
+`
+
+
+
+
+`
+//WIFI y communicacion gpio con arduino
+#include <ESP8266WiFi.h>
+#include <Wire.h>
+
+//settings._______________________
+const char* ssid     = "MovistarFibra-1806E0"; //wifi 2.4ghz config
+const char* password = "ic3ksvsr5mDrYaJhRAPo";    
+const int relayPin1 = 0; //D3 GPIO config
+const int relayPin2 = 4; //D2
+//________________________________
+
+//variable._____________________________
+boolean wifiConnected = false;
+//________________________________
+
+//functions.________________________________
+// connect to wifi – returns true if successful or false if not
+boolean connectWifi(){
+  boolean state = true;
+  int i = 0;
+  
+  WiFi.mode(WIFI_STA); //para conectarla a una red Wi-Fi a través de un AP
+  WiFi.begin(ssid, password); //se conecta
+  Serial.println("");
+  Serial.println("Connecting to WiFi");
+
+  // Wait for connection
+  Serial.print("Connecting ...");
+  while (WiFi.status() != WL_CONNECTED) { //si estado no conectado reintentar
+    delay(500);
+    Serial.print(".");
+    if (i > 10){
+      state = false;
+      break;
+    }
+    i++;
+  }
+  
+  if (state){
+    Serial.println("");
+    Serial.print("Connected to ");
+    Serial.println(ssid);
+    Serial.print("IP address: ");
+    Serial.println(WiFi.localIP()); //muestra ip asignada del nodemcu
+  }
+  else {
+    Serial.println("");
+    Serial.println("Connection failed.");
+  }
+  
+  return state;
+}
+//________________________________
+
+void setup() 
+{
+  Serial.begin(9600);
+  //configure pins
+  pinMode(relayPin1, OUTPUT);
+  pinMode(relayPin2, OUTPUT);
+  //configure wifi
+  wifiConnected = connectWifi();
+  //configure connection arduino to nodemcu
+  Wire.begin(D2,D2); //i2c D2 arduino to D2 nodemcu
+}
+
+void loop() 
+{
+ 
+}
+`
+
+
+
+
+INFO FUNCION connectWifi
+WIFI.mode
+https://www.esploradores.com/wp-content/uploads/2018/06/Modos-de-conexi%C3%B3n-WiFi-3.pdf
+WIFI.status
+https://www.arduino.cc/en/Reference/WiFiStatus
+
+
+## 22 oct
+Reordenar bitacora en la wiki.
+
+Investigación sobre blockchain. Algunos proyectos a investigar:
+xx network, algorand, ripple, flare, reserve, usdc, dai, paxg, polkadot, stellar lumen, brave attention token, energy web token, ocean, quant, iota, monero,bitcoin, ethereum,kleros
