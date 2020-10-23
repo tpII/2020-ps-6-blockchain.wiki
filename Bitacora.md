@@ -105,6 +105,8 @@ https://github.com/miguelbalboa/rfid
 
 
 Arduino ide
+
+![ArduinoUnoCOM7](https://cdn.discordapp.com/attachments/768981442751234058/768983178979049492/unknown.png)
 ![ArduinoUnoCOM3](https://cdn.discordapp.com/attachments/768981442751234058/768983218074419211/unknown.png)
 
 COM3 aca
