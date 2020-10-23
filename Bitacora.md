@@ -1,6 +1,4 @@
 ## 2020 17 Sept 
-Inicio de la bitacora
-https://docs.google.com/document/d/1lJkj8ufi6iDinhzajliA9xOAZTqHGkWc2iKETZ_7Gew/edit?usp=sharing
 
 Usamos discord para communicar
 
@@ -18,20 +16,12 @@ Introduction to Hyperledger Sawtooth
 Designed for versatility and scalability, Hyperledger Sawtooth is a modular blockchain suite. Hyperledger Sawtooth supports both permissioned and permissionless deployments. It includes a novel consensus algorithm, Proof of Elapsed Time (PoET). PoET targets large distributed validator populations with minimal resource consumption. Transaction business logic is decoupled from the consensus layer into Transaction Families that allow for restricted or unfettered semantics.
 De Hyperledger
 
-
-
-
-
-
-
-
+![materialInicio](https://cdn.discordapp.com/attachments/768981442751234058/768981943932944404/unknown.png)
 
 Compra de componentes
+![CompraDeComponentes](https://cdn.discordapp.com/attachments/768981442751234058/768982683757314078/unknown.png)
 
-
-
-
-
+![Sawtooth](https://cdn.discordapp.com/attachments/768981442751234058/768982924175343646/unknown.png)
 
 Investigacion sawtooth:  https://www.hyperledger.org/use/sawtooth
 Hyperledger Sawtooth supports a variety of consensus algorithms, including Practical Byzantine Fault Tolerance (PBFT) and Proof of Elapsed Time (PoET)
@@ -88,9 +78,10 @@ https://www.youtube.com/watch?v=BfUtpScdQ9Y
 https://www.youtube.com/watch?v=6hpIjx8d15s
 
 Rfid circuito preliminar
-
+![ConexionInicial1](https://cdn.discordapp.com/attachments/768981442751234058/768982974897061908/unknown.png)
 Nodemcu circuito preliminar
-
+![ConexionInicial2](https://cdn.discordapp.com/attachments/768981442751234058/768983013055791154/unknown.png)
+CUIDADO son esquemas inicales!
 
 Esquemático preliminar hecho
 Hice estructura informe
@@ -103,10 +94,18 @@ GRUPO SLACK
 Blockchain
 
 
+![HashPointer](https://cdn.discordapp.com/attachments/768981442751234058/768983060929708072/unknown.png)
+
 Rfid lib
 https://github.com/miguelbalboa/rfid
 
+
+![LibArduino](https://cdn.discordapp.com/attachments/768981442751234058/768983120628154368/unknown.png)
+
+
+
 Arduino ide
+![ArduinoUnoCOM3](https://cdn.discordapp.com/attachments/768981442751234058/768983218074419211/unknown.png)
 
 COM3 aca
 
@@ -170,6 +169,16 @@ https://recursospython.com/guias-y-manuales/aplicacion-blockchain-desde-cero/
 ## 26 sept
 
 
+![EsquemaArduinoUno1](https://cdn.discordapp.com/attachments/768981442751234058/768983276093177856/unknown.png)
+![EsquemaArduinoUno2](https://cdn.discordapp.com/attachments/768981442751234058/768983315809960016/unknown.png)
+![EsquemaNodeMcu](https://cdn.discordapp.com/attachments/768981442751234058/768983379134906368/unknown.png)
+![EsquemaInicial2](https://cdn.discordapp.com/attachments/768981442751234058/768983447065722920/unknown.png)
+(CUIDADO es una version inical)
+
+![Esquemav1](https://cdn.discordapp.com/attachments/768981442751234058/768983830253666314/unknown.png)
+(CUIDADO no usar rx/tx usar D2/D3)
+
+![ATcmd](https://cdn.discordapp.com/attachments/768981442751234058/768983997480697917/unknown.png)
 
 
 
@@ -227,6 +236,10 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 
 instalar
 
+
+![BoardMan](https://cdn.discordapp.com/attachments/768981442751234058/768984037355683850/unknown.png)
+
+![COM4](https://cdn.discordapp.com/attachments/768981442751234058/768984094867718144/unknown.png)
 
 
 Driver
