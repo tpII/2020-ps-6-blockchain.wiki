@@ -397,29 +397,38 @@ xx network, algorand, ripple, flare, reserve, usdc, dai, paxg, polkadot, stellar
 spi vs i2c
 https://aticleworld.com/difference-between-i2c-and-spi/#:~:text=I2C%20supports%20multiple%20devices%20on,better%20for%20a%20short%20distance.
 
-usando arduino wire, protocolo i2c, para communicar
+el RFID scanner usa SPI
+
+usando arduino wire, protocolo i2c, para communicar. con pines SDA y SCL
 NodeMCU master wire a Arduino slave
 https://arduwiki.perut.org/index.php/Wire
 ver ej3
+revisar conneciones arduino->nodemcu      A4/SDA->SDA/D1/4       A5/SCL->SCL/D2/5
+https://www.esp8266.com/viewtopic.php?p=49060
+
+
 
 maybe use only nodemcu?
 https://www.quora.com/Should-I-buy-the-Arduino-Uno-or-NodeMCU#:~:text=use%20Arduino%20Uno.-,But%20you%20want%20to%20monitor%20or%20control%20something%20remotely%20via,programmed%20directly%20using%20Arduino%20IDE.&text=one%20analog%20pin.-,While%20Arduino%20Uno%20has%2014%20digital%20pins%20and%206%20analog,of%20power%20than%20Arduino%20Uno.
 
-lib arduino JSON para transportar datos
+lib arduino JSON para formato d datos nodemcu a sitio despues 
 https://github.com/bblanchon/ArduinoJson
 actualizar a v6 el codigo de ref tiene v5
 https://arduinojson.org/v6/doc/upgrade/
+poner en C:\Users\%USERNAME%\Documents\Arduino\libraries
 
 string to c string (char*)
 https://stackoverflow.com/questions/7352099/stdstring-to-char
 
 Separar codigo del arduino y esp8266 en distintas carpetas. se tiene que subir el codigo a cada una de las 2 placas
+
 arduino.ino
 ```
-#include <ArduinoJson.h>
 #include <Wire.h>
+#include <SPI.h>
 #include <MFRC522.h>
 #include <avr/power.h>
+#include <ArduinoJson.h>
 
 #define SS_PIN 10
 #define RST_PIN 9
@@ -437,11 +446,19 @@ enum {
 
 //variables._______________________
 char masterWireCommand = 0;
-char* cardKey = "PLEASE SCAN A CARD";
+String cardKey = "PLEASE SCAN A CARD";
 //________________________________
 
 
 //functions.________________________________
+char* writeJson(String keydata)
+{
+      char* jsonData = "";
+      StaticJsonDocument<JSON_OBJECT_SIZE(1)> doc; //json lib v6
+      doc["CardKey"] = keydata;
+      serializeJson(doc,jsonData,128);
+      return jsonData;
+}
 // function that executes when data is received from master
 void readMasterData()
 {
@@ -455,44 +472,26 @@ void sendDataToMaster()
       Wire.write(ARDUINO_SLAVEID);
       break;
     case WIRE_REQUEST_CARDKEY:
-      Wire.write(cardKey);
+      Wire.write(writeJson(cardKey));
       break;
   }
-}
-
-//JSON parse
-void processCall(String command)
-{
-      DynamicJsonDocument doc(1024); //json lib v6
-      DeserializationError error = deserializeJson(doc,command); //parser
-      
-       if (error) {
-           Serial.println("JSON error");
-           Serial.println(error.c_str());     
-       }
-       else {
-          int gpio = atoi(doc["gpio"]);
-          Serial.println(gpio);
-          int state = atoi(doc["state"]);
-          Serial.println(state);
-          //set GPIO state  
-          digitalWrite(gpio, state);
-       }
 }
 //________________________________
 
 void setup() 
 {
-  //Wire
+ //Wire i2c for arduino/nodemcu
  Wire.begin(ARDUINO_SLAVEID);                //slave, join i2c bus with address 8
  Wire.onReceive(readMasterData); // ejecuta la funcion receiveEvent cuando recibe datos en D2 input
  Wire.onRequest(sendDataToMaster);
  //pin
- Serial.begin(9600);           /* start serial for debug */
  pinMode(3, OUTPUT);  //D3 output
- //RFID
+ //RFID and SPI for RFID/arduino
+ SPI.begin();
  delay(2000);//delay before kicking things off
  rfid.PCD_Init();
+ //serial console
+ Serial.begin(9600);  
 }
 
 void loop() 
@@ -524,13 +523,14 @@ void loop()
   cardKeyScanning.toUpperCase();
   rfid.PICC_HaltA();
   rfid.PCD_StopCrypto1();
-  cardKey = cardKeyScanning.c_str();
+  cardKey = cardKeyScanning;
   ///////// RFID END
 
   Serial.print("Tap card key: ");
   Serial.println(cardKey);
 }
 ```
+
 nodemcu.ino
 ```
 #include <ESP8266WiFi.h>
@@ -539,8 +539,6 @@ nodemcu.ino
 //settings._______________________
 const char* ssid     = "MovistarFibra-1806E0"; //wifi 2.4ghz config
 const char* password = "ic3ksvsr5mDrYaJhRAPo"; 
-const int relayPin1 = 0; //D3 GPIO config
-const int relayPin2 = 4; //D2
 //I2C
 const uint8_t ARDUINO_SLAVEID = 8;
 const uint8_t WIRE_REQUEST_SLAVEID = 1;
@@ -549,9 +547,26 @@ const uint8_t WIRE_REQUEST_CARDKEY = 2;
 
 //variable._____________________________
 boolean wifiConnected = false;
+boolean arduinoConnected = false;
 //________________________________
 
 //functions.________________________________
+// connect to wifi – returns true if successful or false if not
+boolean connectArduino()
+{
+  boolean state;
+  sendWireCommandToSlave(WIRE_REQUEST_SLAVEID, 1);
+  Serial.println ("Pidiendo ID del Arduino...");
+  if (Wire.available()) {
+      Serial.print("Id del esclavo: ");
+      Serial.println(Wire.read(), DEC);
+      state=true;
+ }else{
+      Serial.println ("No responde el Arduino!");
+      state=false;
+      }
+ return state;
+}
 // connect to wifi – returns true if successful or false if not
 boolean connectWifi()
 {
@@ -591,46 +606,52 @@ boolean connectWifi()
 }
 
 //i2c. master envia commando al slave
-void sendWireCommandToSlave(const uint8_t cmd, const uint8_t slaveData) //sendWireCommandToSlave byte byte
+void sendWireCommandToSlave(const uint8_t cmd, const uint8_t slaveDataSize) //sendWireCommandToSlave byte byte
 {
    Wire.beginTransmission(ARDUINO_SLAVEID);
    Wire.write(cmd);
    Wire.endTransmission();
-   Wire.requestFrom(ARDUINO_SLAVEID, slaveData);  //espera datos
+   Wire.requestFrom(ARDUINO_SLAVEID, slaveDataSize);  //espera datos
+}
+void sendToWebsite(String jsonData)
+{
+  Serial.println("Send To Website:"); 
+  Serial.println(jsonData); 
+}
+// function that executes when data is received from master
+void receiveCardKeyFromSlave() {
+ String slaveData="";
+ while (Wire.available() > 0) {
+    char c = Wire.read();      /* receive byte as a character */
+    slaveData += c;
+  }
+    Serial.println(slaveData);           /* print the request data */
+    sendToWebsite(slaveData);
 }
 //________________________________
 
 void setup() 
 {
   Serial.begin(9600);
-  //configure pins
-  pinMode(relayPin1, OUTPUT);
-  pinMode(relayPin2, OUTPUT);
   
   //configure wifi
   wifiConnected = connectWifi();
   
   //configure connection arduino to nodemcu
-  Wire.begin(D2,D2); //i2c D2 arduino to D2 nodemcu
-  sendWireCommandToSlave(WIRE_REQUEST_SLAVEID, 1);
-  if (Wire.available()) {
-      Serial.print("Id del esclavo: ");
-      Serial.println(Wire.read(), DEC);
- }else{
-      Serial.println ("No responde el esclavo");
-      }
+  Wire.begin(D1,D2); // SDA D1 SCL D2
+  arduinoConnected = connectArduino();
 }
 
 void loop() 
 {
-  int slaveData, cardKey;
-  sendWireCommandToSlave(WIRE_REQUEST_CARDKEY, 2); //wait for data
-  slaveData = Wire.read(); //get MSB then LSB
-  slaveData <<= 8;
-  slaveData |= Wire.read();
-  cardKey = slaveData;
-  Serial.print("Card key: ");
-  Serial.println(cardKey);
-  delay(500);
+  if(wifiConnected == false) wifiConnected = connectWifi();
+  if(arduinoConnected == false) arduinoConnected = connectArduino();
+  
+  if(arduinoConnected == true){
+    sendWireCommandToSlave(WIRE_REQUEST_CARDKEY, 128); //wait for slave jsondata cardkey;
+    receiveCardKeyFromSlave();
+  }
+  
+  delay(2000);
 }
 ```
