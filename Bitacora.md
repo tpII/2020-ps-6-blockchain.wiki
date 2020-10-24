@@ -415,7 +415,7 @@ https://stackoverflow.com/questions/7352099/stdstring-to-char
 
 Separar codigo del arduino y esp8266 en distintas carpetas. se tiene que subir el codigo a cada una de las 2 placas
 arduino.ino
-``
+```
 #include <ArduinoJson.h>
 #include <Wire.h>
 #include <MFRC522.h>
@@ -530,9 +530,9 @@ void loop()
   Serial.print("Tap card key: ");
   Serial.println(cardKey);
 }
-``
+```
 nodemcu.ino
-``
+```
 #include <ESP8266WiFi.h>
 #include <Wire.h>
 
@@ -633,4 +633,4 @@ void loop()
   Serial.println(cardKey);
   delay(500);
 }
-``
+```
