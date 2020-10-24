@@ -116,14 +116,17 @@ Tarjeta 02
 Tag 37
 
 ```
-#include "SPI.h"
 #include "MFRC522.h"
+#include <avr/power.h>
+
+#define SS_PIN 10
+#define RST_PIN 9
+#define SP_PIN 8
 MFRC522 rfid(SS_PIN, RST_PIN);
 MFRC522::MIFARE_Key key;
 void setup()
 {
   Serial.begin(9600); //for status and debug
-  //SPI.begin();
   delay(2000);//delay before kicking things off
   rfid.PCD_Init();
 }
@@ -389,3 +392,245 @@ Reordenar bitacora en la wiki.
 
 Investigación sobre blockchain. Algunos proyectos a investigar:
 xx network, algorand, ripple, flare, reserve, usdc, dai, paxg, polkadot, stellar lumen, brave attention token, energy web token, ocean, quant, iota, monero,bitcoin, ethereum,kleros
+
+## 24 oct
+spi vs i2c
+https://aticleworld.com/difference-between-i2c-and-spi/#:~:text=I2C%20supports%20multiple%20devices%20on,better%20for%20a%20short%20distance.
+
+usando arduino wire, protocolo i2c, para communicar
+NodeMCU master wire a Arduino slave
+https://arduwiki.perut.org/index.php/Wire
+ver ej3
+
+maybe use only nodemcu?
+https://www.quora.com/Should-I-buy-the-Arduino-Uno-or-NodeMCU#:~:text=use%20Arduino%20Uno.-,But%20you%20want%20to%20monitor%20or%20control%20something%20remotely%20via,programmed%20directly%20using%20Arduino%20IDE.&text=one%20analog%20pin.-,While%20Arduino%20Uno%20has%2014%20digital%20pins%20and%206%20analog,of%20power%20than%20Arduino%20Uno.
+
+lib arduino JSON para transportar datos
+https://github.com/bblanchon/ArduinoJson
+actualizar a v6 el codigo de ref tiene v5
+https://arduinojson.org/v6/doc/upgrade/
+
+string to c string (char*)
+https://stackoverflow.com/questions/7352099/stdstring-to-char
+
+Separar codigo del arduino y esp8266 en distintas carpetas. se tiene que subir el codigo a cada una de las 2 placas
+arduino.ino
+``
+#include <ArduinoJson.h>
+#include <Wire.h>
+#include <MFRC522.h>
+#include <avr/power.h>
+
+#define SS_PIN 10
+#define RST_PIN 9
+#define SP_PIN 8
+
+//settings._______________________
+MFRC522 rfid(SS_PIN, RST_PIN); //rfid scanner
+MFRC522::MIFARE_Key key;
+const int ARDUINO_SLAVEID = 8;
+enum {
+   WIRE_REQUEST_SLAVEID = 1,
+   WIRE_REQUEST_CARDKEY = 2
+};
+//________________________________
+
+//variables._______________________
+char masterWireCommand = 0;
+char* cardKey = "PLEASE SCAN A CARD";
+//________________________________
+
+
+//functions.________________________________
+// function that executes when data is received from master
+void readMasterData()
+{
+  masterWireCommand = Wire.read();
+}
+//executes when master request data
+void sendDataToMaster()
+{
+  switch(masterWireCommand){
+    case WIRE_REQUEST_SLAVEID:
+      Wire.write(ARDUINO_SLAVEID);
+      break;
+    case WIRE_REQUEST_CARDKEY:
+      Wire.write(cardKey);
+      break;
+  }
+}
+
+//JSON parse
+void processCall(String command)
+{
+      DynamicJsonDocument doc(1024); //json lib v6
+      DeserializationError error = deserializeJson(doc,command); //parser
+      
+       if (error) {
+           Serial.println("JSON error");
+           Serial.println(error.c_str());     
+       }
+       else {
+          int gpio = atoi(doc["gpio"]);
+          Serial.println(gpio);
+          int state = atoi(doc["state"]);
+          Serial.println(state);
+          //set GPIO state  
+          digitalWrite(gpio, state);
+       }
+}
+//________________________________
+
+void setup() 
+{
+  //Wire
+ Wire.begin(ARDUINO_SLAVEID);                //slave, join i2c bus with address 8
+ Wire.onReceive(readMasterData); // ejecuta la funcion receiveEvent cuando recibe datos en D2 input
+ Wire.onRequest(sendDataToMaster);
+ //pin
+ Serial.begin(9600);           /* start serial for debug */
+ pinMode(3, OUTPUT);  //D3 output
+ //RFID
+ delay(2000);//delay before kicking things off
+ rfid.PCD_Init();
+}
+
+void loop() 
+{
+   delay(100);
+  ///////// RFID START
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) //wait for card scan
+    return;
+
+  // Serial.print(F("PICC type: "));
+  MFRC522::PICC_Type piccType = rfid.PICC_GetType(rfid.uid.sak);
+  // Serial.println(rfid.PICC_GetTypeName(piccType));
+
+  // Check is the PICC of Classic MIFARE type
+  if (piccType != MFRC522::PICC_TYPE_MIFARE_MINI &&
+    piccType != MFRC522::PICC_TYPE_MIFARE_1K &&
+    piccType != MFRC522::PICC_TYPE_MIFARE_4K) {
+    Serial.println(F("Your tag is not of type MIFARE Classic."));
+    return;
+  }
+
+  String cardKeyScanning = "";
+  for (byte i = 0; i < 4; i++) { //read card key
+    cardKeyScanning +=
+    (rfid.uid.uidByte[i] < 0x10 ? "0" : "") +
+    String(rfid.uid.uidByte[i], HEX) +
+    (i!=3 ? ":" : "");
+  }
+  cardKeyScanning.toUpperCase();
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+  cardKey = cardKeyScanning.c_str();
+  ///////// RFID END
+
+  Serial.print("Tap card key: ");
+  Serial.println(cardKey);
+}
+``
+nodemcu.ino
+``
+#include <ESP8266WiFi.h>
+#include <Wire.h>
+
+//settings._______________________
+const char* ssid     = "MovistarFibra-1806E0"; //wifi 2.4ghz config
+const char* password = "ic3ksvsr5mDrYaJhRAPo"; 
+const int relayPin1 = 0; //D3 GPIO config
+const int relayPin2 = 4; //D2
+//I2C
+const uint8_t ARDUINO_SLAVEID = 8;
+const uint8_t WIRE_REQUEST_SLAVEID = 1;
+const uint8_t WIRE_REQUEST_CARDKEY = 2;
+//________________________________
+
+//variable._____________________________
+boolean wifiConnected = false;
+//________________________________
+
+//functions.________________________________
+// connect to wifi – returns true if successful or false if not
+boolean connectWifi()
+{
+  boolean state = true;
+  int i = 0;
+  
+  WiFi.mode(WIFI_STA); //para conectarla a una red Wi-Fi a través de un AP
+  WiFi.begin(ssid, password); //se conecta
+  Serial.println("");
+  Serial.println("Connecting to WiFi");
+
+  // Wait for connection
+  Serial.print("Connecting ...");
+  while (WiFi.status() != WL_CONNECTED) { //si estado no conectado reintentar
+    delay(500);
+    Serial.print(".");
+    if (i > 10){
+      state = false;
+      break;
+    }
+    i++;
+  }
+  
+  if (state){
+    Serial.println("");
+    Serial.print("Connected to ");
+    Serial.println(ssid);
+    Serial.print("IP address: ");
+    Serial.println(WiFi.localIP()); //muestra ip asignada del nodemcu
+  }
+  else {
+    Serial.println("");
+    Serial.println("Connection failed.");
+  }
+  
+  return state;
+}
+
+//i2c. master envia commando al slave
+void sendWireCommandToSlave(const uint8_t cmd, const uint8_t slaveData) //sendWireCommandToSlave byte byte
+{
+   Wire.beginTransmission(ARDUINO_SLAVEID);
+   Wire.write(cmd);
+   Wire.endTransmission();
+   Wire.requestFrom(ARDUINO_SLAVEID, slaveData);  //espera datos
+}
+//________________________________
+
+void setup() 
+{
+  Serial.begin(9600);
+  //configure pins
+  pinMode(relayPin1, OUTPUT);
+  pinMode(relayPin2, OUTPUT);
+  
+  //configure wifi
+  wifiConnected = connectWifi();
+  
+  //configure connection arduino to nodemcu
+  Wire.begin(D2,D2); //i2c D2 arduino to D2 nodemcu
+  sendWireCommandToSlave(WIRE_REQUEST_SLAVEID, 1);
+  if (Wire.available()) {
+      Serial.print("Id del esclavo: ");
+      Serial.println(Wire.read(), DEC);
+ }else{
+      Serial.println ("No responde el esclavo");
+      }
+}
+
+void loop() 
+{
+  int slaveData, cardKey;
+  sendWireCommandToSlave(WIRE_REQUEST_CARDKEY, 2); //wait for data
+  slaveData = Wire.read(); //get MSB then LSB
+  slaveData <<= 8;
+  slaveData |= Wire.read();
+  cardKey = slaveData;
+  Serial.print("Card key: ");
+  Serial.println(cardKey);
+  delay(500);
+}
+``
