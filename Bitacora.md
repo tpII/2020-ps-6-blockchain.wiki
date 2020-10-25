@@ -655,3 +655,155 @@ void loop()
   delay(2000);
 }
 ```
+## 25 oct
+https://www.youtube.com/watch?v=dWM4p_KaTHY
+
+Rfid para nodemcu
+https://www.instructables.com/MFRC522-RFID-Reader-Interfaced-With-NodeMCU/
+
+Solo vamos a usar el nodemcu solo al final. 3.3v vs 5v
+https://www.reddit.com/r/arduino/comments/8elsur/arduino_uno_vs_nodemcu/
+
+Nuevo circuito
+![EsquemaNodeMcu](https://media.discordapp.net/attachments/768981442751234058/769933796827987988/unknown.png)
+![boardNodeMcu](https://media.discordapp.net/attachments/768981442751234058/769937910500950056/unknown.png?width=616&height=889)
+
+ponemos todo en nodemcu.ino
+```
+#include <ESP8266WiFi.h>
+#include <ArduinoJson.h>
+//RFID
+#include <SPI.h>
+#include <MFRC522.h>
+
+//RFID
+#define SS_PIN 4  //D2
+#define RST_PIN 5 //D1
+
+//settings._______________________
+//WIFI
+const char* ssid     = "MovistarFibra-1806E0"; //wifi 2.4ghz config
+const char* password = "ic3ksvsr5mDrYaJhRAPo"; 
+//RFID
+MFRC522 rfid(SS_PIN, RST_PIN);
+MFRC522::MIFARE_Key key;
+//________________________________
+
+//variable._____________________________
+boolean wifiConnected = false;
+String cardKey = "PLEASE SCAN A CARD";
+int statuss = 0;
+int out = 0;
+//________________________________
+
+//functions.________________________________
+char* writeJson(String keydata)
+{
+      char* jsonData = "";
+      StaticJsonDocument<JSON_OBJECT_SIZE(1)> doc; //json lib v6
+      doc["CardKey"] = keydata;
+      serializeJson(doc,jsonData,128);
+      return jsonData;
+}
+
+// connect to wifi – returns true if successful or false if not
+boolean connectWifi()
+{
+  boolean state = true;
+  int i = 0;
+  
+  WiFi.mode(WIFI_STA); //para conectarla a una red Wi-Fi a través de un AP
+  WiFi.begin(ssid, password); //se conecta
+  Serial.println("");
+  Serial.println("Connecting to WiFi");
+
+  // Wait for connection
+  Serial.print("Connecting ...");
+  while (WiFi.status() != WL_CONNECTED) { //si estado no conectado reintentar
+    delay(500);
+    Serial.print(".");
+    if (i > 10){
+      state = false;
+      break;
+    }
+    i++;
+  }
+  
+  if (state){
+    Serial.println("");
+    Serial.print("Connected to ");
+    Serial.println(ssid);
+    Serial.print("IP address: ");
+    Serial.println(WiFi.localIP()); //muestra ip asignada del nodemcu
+  }
+  else {
+    Serial.println("");
+    Serial.println("Connection failed.");
+  }
+  return state;
+}
+
+void sendToWebsite(String jsonData)
+{
+  Serial.println("Send To Website:"); 
+  Serial.println(jsonData); 
+}
+//________________________________
+
+void setup() 
+{
+  Serial.begin(9600);
+  
+  //configure wifi
+  wifiConnected = connectWifi();
+  //RFID
+  SPI.begin();
+  rfid.PCD_Init();
+  delay(2000);//delay before kicking things off
+}
+
+void loop() 
+{
+  if(wifiConnected == false) wifiConnected = connectWifi();
+  
+  ///////// RFID START
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) //wait for card scan or select
+    return;
+    
+  //CHECK TYPE MIFARE type
+  // Serial.print(F("PICC type: "));
+  MFRC522::PICC_Type piccType = rfid.PICC_GetType(rfid.uid.sak);
+  // Serial.println(rfid.PICC_GetTypeName(piccType));
+  if (piccType != MFRC522::PICC_TYPE_MIFARE_MINI &&
+    piccType != MFRC522::PICC_TYPE_MIFARE_1K &&
+    piccType != MFRC522::PICC_TYPE_MIFARE_4K) {
+    Serial.println(F("Your tag is not of type MIFARE Classic."));
+    return;
+  }
+  //SCAN
+  Serial.println();
+  Serial.print(" UID tag :");
+  String cardKeyScanning= "";
+  byte letter;
+  for (byte i = 0; i < rfid.uid.size; i++) 
+  {
+     Serial.print(rfid.uid.uidByte[i] < 0x10 ? " 0" : " ");
+     Serial.print(rfid.uid.uidByte[i], HEX);
+     cardKeyScanning.concat(String(rfid.uid.uidByte[i] < 0x10 ? " 0" : " "));
+     cardKeyScanning.concat(String(rfid.uid.uidByte[i], HEX));
+  }
+  cardKeyScanning.toUpperCase();
+  
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+  cardKey = cardKeyScanning;
+  ///////// RFID END
+
+  Serial.print("Tap card key: ");
+  Serial.println(cardKey);
+  char* jsonCardKey = writeJson(cardKey);
+  sendToWebsite(jsonCardKey);
+  
+  delay(1000);
+}
+```
