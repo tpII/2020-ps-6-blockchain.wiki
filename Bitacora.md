@@ -1086,3 +1086,9 @@ void loop()
 ```
 git commit behind fix
 https://stackoverflow.com/questions/14365736/warning-you-are-leaving-1-commit-behind-not-connected-to-any-of-your-branches
+
+## 29 OCT
+haciendo el sitio web heroku para recibir el cardkey del nodemcu
+https://stackoverflow.com/questions/42212122/why-django-urls-end-with-a-slash
+
+
