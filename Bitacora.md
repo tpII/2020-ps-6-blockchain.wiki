@@ -1095,3 +1095,9 @@ http get request
 https://arduino.stackexchange.com/questions/45625/simple-get-request-with-esp8266httpclient
 
 https://stackoverflow.com/questions/41371156/esp8266-and-post-request
+from heroku
+https://stackoverflow.com/questions/61116318/fetching-data-with-arduino-esp82266-from-heroku-python-app
+https://iandrosov.github.io/IoT-NodeMCU-Heroku-Part3/
+
+wifi multi
+https://tttapa.github.io/ESP8266/Chap07%20-%20Wi-Fi%20Connections.html
