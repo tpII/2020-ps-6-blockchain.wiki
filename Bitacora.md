@@ -1091,4 +1091,7 @@ https://stackoverflow.com/questions/14365736/warning-you-are-leaving-1-commit-be
 haciendo el sitio web heroku para recibir el cardkey del nodemcu
 https://stackoverflow.com/questions/42212122/why-django-urls-end-with-a-slash
 
+http get request
+https://arduino.stackexchange.com/questions/45625/simple-get-request-with-esp8266httpclient
+
 
