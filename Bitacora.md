@@ -1094,4 +1094,4 @@ https://stackoverflow.com/questions/42212122/why-django-urls-end-with-a-slash
 http get request
 https://arduino.stackexchange.com/questions/45625/simple-get-request-with-esp8266httpclient
 
-
+https://stackoverflow.com/questions/41371156/esp8266-and-post-request
