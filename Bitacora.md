@@ -1091,6 +1091,8 @@ https://stackoverflow.com/questions/14365736/warning-you-are-leaving-1-commit-be
 haciendo el sitio web heroku para recibir el cardkey del nodemcu
 https://stackoverflow.com/questions/42212122/why-django-urls-end-with-a-slash
 
+no funcionaba el http get del nodemcu retornaba error -1
+
 http get request
 https://arduino.stackexchange.com/questions/45625/simple-get-request-with-esp8266httpclient
 
@@ -1101,3 +1103,7 @@ https://iandrosov.github.io/IoT-NodeMCU-Heroku-Part3/
 
 wifi multi
 https://tttapa.github.io/ESP8266/Chap07%20-%20Wi-Fi%20Connections.html
+
+funciona finalmente el http get del nodemcu, habia que remplazar el https como http. ahora http devuele codigo 200 (OK)
+
+![httpget](https://media.discordapp.net/attachments/768981442751234058/771540769382465567/unknown.png?width=1708&height=231)
