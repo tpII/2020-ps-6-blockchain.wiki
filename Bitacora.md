@@ -1107,3 +1107,14 @@ https://tttapa.github.io/ESP8266/Chap07%20-%20Wi-Fi%20Connections.html
 funciona finalmente el http get del nodemcu, habia que remplazar el https como http. ahora http devuele codigo 200 (OK)
 
 ![httpget](https://media.discordapp.net/attachments/768981442751234058/771540769382465567/unknown.png?width=1708&height=231)
+
+## 12 nov
+semanas de parciales terminadas, seguimos el taller
+hicimos algunos fix en el sitio heroku
+cambie el nombre del sitio ahora es:
+https://ps6blockchain.herokuapp.com/
+pc de trabajo cambio de OS a ubuntu
+se puede manejar libs de arduino directamente en el IDE con tools/manage libraries
+
+
+ 
