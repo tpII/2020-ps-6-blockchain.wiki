@@ -1116,5 +1116,9 @@ https://ps6blockchain.herokuapp.com/
 pc de trabajo cambio de OS a ubuntu
 se puede manejar libs de arduino directamente en el IDE con tools/manage libraries
 
+## 14-15 nov
+blockchain tutorial
+https://hackernoon.com/learn-blockchains-by-building-one-117428612f46
+
 
  
