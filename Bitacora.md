@@ -1120,5 +1120,9 @@ se puede manejar libs de arduino directamente en el IDE con tools/manage librari
 blockchain tutorial
 https://hackernoon.com/learn-blockchains-by-building-one-117428612f46
 
+## 16 nov
+la blockchain y nodos funcionan localmente
+falta integrar base de datos
+
 
  
