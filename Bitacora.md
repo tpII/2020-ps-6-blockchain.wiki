@@ -1124,5 +1124,11 @@ https://hackernoon.com/learn-blockchains-by-building-one-117428612f46
 la blockchain y nodos funcionan localmente
 falta integrar base de datos
 
-
+## 23 nov
+la blockchain y nodos funcionan por internet
+el nodo principal se reconstruyo en flask en vez de django, es mas comodo
+nodo principal
+https://ps6blockchain.herokuapp.com/
+nodo 2
+https://ps6node.herokuapp.com/
  
