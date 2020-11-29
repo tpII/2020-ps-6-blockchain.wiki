@@ -1131,4 +1131,10 @@ nodo principal
 https://ps6blockchain.herokuapp.com/
 nodo 2
 https://ps6node.herokuapp.com/
- 
+
+## 29 nov
+documentado el archivo nodemcu.ino
+limpiando el codigo y poniendo mas commandos para el nodemcu webserver
+se puede limpiar el codigo de la funcion nodemcuwebserver usando SPIFFS
+en vez de pasar el html por strings podemos abrir>enviar>cerrar un archivo html,css,ico,js ...  al cliente. limpia mucho codigo
+https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html
