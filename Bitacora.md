@@ -1141,4 +1141,6 @@ se puede limpiar el codigo de la funcion nodemcuwebserver usando SPIFFS
 en vez de pasar el html por strings podemos abrir>enviar>cerrar un archivo html,css,ico,js ...  al cliente. limpia mucho codigo
 https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html
 
+string splitter
+https://stackoverflow.com/questions/9210528/split-string-with-delimiters-in-c
 
