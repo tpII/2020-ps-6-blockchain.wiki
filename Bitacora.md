@@ -1096,6 +1096,8 @@ no funcionaba el http get del nodemcu retornaba error -1
 http get request
 https://arduino.stackexchange.com/questions/45625/simple-get-request-with-esp8266httpclient
 
+https://arduinogetstarted.com/tutorials/arduino-http-request
+
 https://stackoverflow.com/questions/41371156/esp8266-and-post-request
 from heroku
 https://stackoverflow.com/questions/61116318/fetching-data-with-arduino-esp82266-from-heroku-python-app
@@ -1138,3 +1140,5 @@ limpiando el codigo y poniendo mas commandos para el nodemcu webserver
 se puede limpiar el codigo de la funcion nodemcuwebserver usando SPIFFS
 en vez de pasar el html por strings podemos abrir>enviar>cerrar un archivo html,css,ico,js ...  al cliente. limpia mucho codigo
 https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html
+
+
