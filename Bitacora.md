@@ -1144,3 +1144,27 @@ https://tttapa.github.io/ESP8266/Chap11%20-%20SPIFFS.html
 string splitter
 https://stackoverflow.com/questions/9210528/split-string-with-delimiters-in-c
 
+## 2 dec
+
+ejemplo para generar addresses
+```
+import secrets
+import sha3
+import eth_keys
+from eth_keys import keys
+
+private_key = str(hex(secrets.randbits(256))[2:])
+private_key_bytes = bytes.fromhex(private_key)
+public_key_hex = keys.PrivateKey(private_key_bytes).public_key
+public_key_bytes = bytes.fromhex(str(public_key_hex)[2:])
+Keccak256_of_public_key_bytes = sha3.keccak_256(public_key_bytes).hexdigest()
+public_address = keys.PublicKey(public_key_bytes).to_address()
+
+
+print('\n Private_key:',private_key,
+      '\n Private_key_bytes:',private_key_bytes,
+      '\n Public_key_hex:',public_key_hex,
+      '\n Public_key_bytes:',public_key_bytes,
+      '\n Full_Keccak_digest:',Keccak256_of_public_key_bytes,
+      '\n Ethereum address:',public_address)
+```
