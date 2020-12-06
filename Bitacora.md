@@ -1177,3 +1177,6 @@ Fue agregado un modal mostrando el bloque agregado en la pagina
 ## 6 dec
 Fue agregado una form para agregar transacciones a la blockchain
 ![httpget](https://cdn.discordapp.com/attachments/748586263833083914/785272997652987904/unknown.png?width=1708&height=231)
+
+video SQLAlchemy
+https://www.youtube.com/watch?v=w25ea_I89iM
