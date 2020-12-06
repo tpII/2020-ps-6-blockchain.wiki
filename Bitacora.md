@@ -1168,3 +1168,12 @@ print('\n Private_key:',private_key,
       '\n Full_Keccak_digest:',Keccak256_of_public_key_bytes,
       '\n Ethereum address:',public_address)
 ```
+## 3 dec
+Fue agregado un diagrama en la pagina de chain mostrando la blockchain entera
+![httpget](https://cdn.discordapp.com/attachments/748586263833083914/784200300164284416/unknown.png?width=1708&height=231)
+## 4 dec
+Fue agregado un modal mostrando el bloque agregado en la pagina
+![httpget](https://cdn.discordapp.com/attachments/748586263833083914/784513904147038208/unknown.png?width=1708&height=231)
+## 6 dec
+Fue agregado una form para agregar transacciones a la blockchain
+![httpget](https://cdn.discordapp.com/attachments/748586263833083914/785272997652987904/unknown.png?width=1708&height=231)
